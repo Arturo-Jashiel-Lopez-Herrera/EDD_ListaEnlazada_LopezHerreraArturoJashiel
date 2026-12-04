@@ -9,6 +9,7 @@ namespace ListaEnlazada.Logica
         private Nodoo _inicio;
         private Nodoo _fin;
         private int _cant;
+        private int _comp;
 
         public MiListaEnlazada()
         {
@@ -19,6 +20,7 @@ namespace ListaEnlazada.Logica
 
         public bool vacia => _cant == 0;
         public int Cant => _cant;
+        public int Comp => _comp;
 
 
         public void Agregar(int num)
@@ -60,7 +62,7 @@ namespace ListaEnlazada.Logica
             _cant++;
         }
 
-        //Elimina por posición. Devuelve true si se eliminó, false si la posición no existe
+        //eliminae por posición, nos da  true si se elimino o false si la posición no existe
         public bool Eliminar(int posic)
         {
             if (vacia)
@@ -181,7 +183,7 @@ namespace ListaEnlazada.Logica
         }
 
         //commit 4
-        //aca elina valor 
+        //aca elimina el  valor 
         public bool EliminarValor(int val)
         {
             Nodoo primero = null;
@@ -212,7 +214,7 @@ namespace ListaEnlazada.Logica
             return false;
         }
 
-        
+        //
         public bool Cambiar(int posic, int nvoValor)
         {
             if (posic < 0 || posic >= _cant)
@@ -229,6 +231,8 @@ namespace ListaEnlazada.Logica
         public void Llenar(int total, int min, int max)
         {
             //se cambian los valores cuando el primero es mayor que el segundo 
+
+
             if (min > max)
             {
                 int x = min;
@@ -245,6 +249,91 @@ namespace ListaEnlazada.Logica
             {
                 Agregar(rnd.Next(min, max));
             }
+        }
+
+        //commit 5
+        //recorree nodo por nodo
+        public int BusquedaSecuencial(int val)
+        {
+            Nodoo act = _inicio;
+            int posic = 0;
+            while (act != null)
+            {
+                if (act.Dato == val)
+                {
+                    return posic;
+                }
+                act = act.Siguiente;
+                posic++;
+            }
+            return -1;
+        }
+
+        //igual  que la anterior pero cuenta las comparaciones 
+        public int BusquedaSecuencialMejorada(int val)
+        {
+            //agg comp al inicio 
+            _comp = 0;
+            Nodoo act = _inicio;
+            int posic = 0;
+            while (act != null)
+            {
+                _comp++;
+                if (act.Dato == val)
+                {
+                    return posic;
+                }
+                act = act.Siguiente;
+                posic++;
+            }
+            return -1;
+        }
+
+        //busca todos los numero iguales que salen             
+        public MiListaEnlazada BuscarTodos(int val)
+        {
+            MiListaEnlazada posiciones = new MiListaEnlazada();
+            Nodoo act = _inicio;
+            int posic = 0;
+            while (act != null)
+            {
+                if (act.Dato == val)
+                {
+                    posiciones.Agregar(posic);
+                }
+                act = act.Siguiente;
+                posic++;
+            }
+            return posiciones;
+        }
+
+        //mejorar 
+        //si funciona pero se ven todos los registros 
+        //asi que clausurado, cambiar despues 
+        public string ComoTexto()
+        {
+            StringBuilder sal = new StringBuilder();
+            Nodoo act = _inicio;
+            // while (act != null)//cambiar para que solo se muestren
+
+            int count = 0;
+            while (act != null)   //asi da error en la linea de abajo  con || cant > 10
+            {
+                sal.Append(act.Dato);
+                if (act.Siguiente != null)
+                {
+                    sal.Append(", ");
+                }
+                act = act.Siguiente;
+                count++;
+                if (count >= 10) //aca ya jalaaaaaaa
+                {
+                    sal.Append(", etc...");
+                    return sal.ToString();
+
+                }
+            }
+            return sal.ToString();
         }
     }
 }
