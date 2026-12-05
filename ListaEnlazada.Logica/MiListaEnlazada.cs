@@ -62,7 +62,7 @@ namespace ListaEnlazada.Logica
             _cant++;
         }
 
-        //eliminae por posición, nos da  true si se elimino o false si la posición no existe
+        //eliminar por posición, nos da  true si se elimino o false si la posición no existe
         public bool Eliminar(int posic)
         {
             if (vacia)
@@ -328,12 +328,124 @@ namespace ListaEnlazada.Logica
                 count++;
                 if (count >= 10) //aca ya jalaaaaaaa
                 {
-                    sal.Append(", etc...");
+                    sal.Append("etc...");
                     return sal.ToString();
 
                 }
             }
             return sal.ToString();
         }
+
+
+
+
+        //Burbuja: compara cada nodo con el siguiente y los intercambia si estan al revés.
+        //En cada pasada el mayor se va al final. Si una pasada no cambia nada, ya está ordenada
+        public void OrdenamientoBurbuja()
+        {
+            if (_cant < 2)
+            {
+                return;
+            }
+
+            int lim = _cant;
+            bool camb = true;
+            while (camb)
+            {
+                camb = false;
+                Nodoo act = _inicio;
+                for (int i = 0; i < lim - 1; i++)
+                {
+                    if (act.Dato > act.Siguiente.Dato)
+                    {
+                        Intercambiar(act, act.Siguiente);
+                        camb = true;
+                    }
+                    act = act.Siguiente;
+                }
+                lim--;
+            }
+        }
+
+        //en cada recorrido busca el valor min y lo pone al inicio de lo que falta ordenar
+        public void OrdenamientoSeleccion()
+        {
+            Nodoo i = _inicio;
+            while (i != null)
+            {
+                Nodoo min = i;
+                Nodoo j = i.Siguiente;
+                while (j != null)
+                {
+                    if (j.Dato < min.Dato)
+                    {
+                        min = j;
+                    }
+                    j = j.Siguiente;
+                }
+                if (min != i)
+                {
+                    Intercambiar(i, min);
+                }
+                i = i.Siguiente;
+            }
+        }
+
+        //Inserción: toma cada nodo de la lista y lo enlaza en su posición correcta
+        //dentro de una lista nueva (ord) que siempre va ordenada
+        public void OrdenamientoInsercion()
+        {
+            if (_cant < 2)
+            {
+                return;
+            }
+
+            Nodoo ord = null;
+            Nodoo act = _inicio;
+
+            while (act != null)
+            {
+                Nodoo sig = act.Siguiente; //se guarda el siguiente antes de mover el nodo
+
+                if (ord == null || act.Dato < ord.Dato)
+                {
+                    //va al inicio de la lista ordenada
+                    act.Siguiente = ord;
+                    ord = act;
+                }
+                else
+                {
+                    //se busca el nodo después del cual debe ir
+                    Nodoo aux = ord;
+                    while (aux.Siguiente != null && aux.Siguiente.Dato <= act.Dato)
+                    {
+                        aux = aux.Siguiente;
+                    }
+                    act.Siguiente = aux.Siguiente;
+                    aux.Siguiente = act;
+                }
+                act = sig;
+            }
+
+            _inicio = ord;
+
+            //como el orden cambió, se busca de nuevo el último nodo
+            Nodoo ult = _inicio;
+            while (ult.Siguiente != null)
+            {
+                ult = ult.Siguiente;
+            }
+            _fin = ult;
+        }
+
+        //cambia los datos de dos nodos
+        private void Intercambiar(Nodoo a, Nodoo b)
+        {
+            int x = a.Dato;
+            a.Dato = b.Dato;
+            b.Dato = x;
+        }
+
+
     }
 }
